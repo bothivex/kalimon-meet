@@ -5,22 +5,15 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/ws", "/j/*"]
-
-[[durable_objects.bindings]]
-name = "ROOM"
-class_name = "Room"
-
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = ["Room"]
+run_worker_first = ["/api/*"]
 
 [vars]
-# Optional: your own TURN server (e.g. coturn on your VPS). Leave empty to use STUN only.
-TURN_URL = ""
-TURN_USER = ""
-TURN_PASS = ""
+ACCOUNT_ID = "PUT_YOUR_CLOUDFLARE_ACCOUNT_ID"
+APP_ID = "PUT_YOUR_REALTIMEKIT_APP_ID"
+HOST_PRESET = "kalimon_host"
+GUEST_PRESET = "kalimon_guest"
+MAX_PARTICIPANTS = "5"
 
-# Secrets (Cloudflare dashboard -> Worker -> Settings -> Variables and Secrets -> type "Secret"):
-#   CREATE_PASSWORD  -> password for manual meeting creation in the hub
-#   ROOM_SECRET      -> long random string (signs meeting codes and join links)
+# Secrets (set with: npx wrangler secret put NAME)
+#   CF_API_TOKEN     -> API token with Realtime permission
+#   CREATE_PASSWORD  -> password required to create a meeting
