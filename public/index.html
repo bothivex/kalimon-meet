@@ -2,576 +2,207 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0A0D1A">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalimon Meet | کالیمون</title>
 <link rel="icon" href="/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0D1A; --s1:#121730; --s2:#1A2040; --line:#262E55;
-  --tx:#EEF0FA; --mut:#8D95BD; --ac:#7B8CFF; --ac-ink:#0A0D1A; --warm:#FFB86B; --danger:#FF6B6B;
+  --bg:#F5F6FA; --ink:#12141C; --muted:#5C6070; --line:#DCDFEA;
+  --panel:#FFFFFF; --accent:#3A46F0; --accent-ink:#FFFFFF; --danger:#B3261E;
   --font:"Vazirmatn","Sora",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--tx);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7}
 [lang="en"] body{font-family:"Sora","Vazirmatn",system-ui,sans-serif}
-button,input{font:inherit;color:inherit}
-.hidden{display:none!important}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-
-/* ---------- Hub ---------- */
-#hub{min-height:100%;display:flex;flex-direction:column;
-  background-image:radial-gradient(#1B2147 1px,transparent 1px);background-size:26px 26px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,5vw,56px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.2rem}
-.brand img{width:38px;height:38px;border-radius:11px}
-.pill{border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:6px 16px;cursor:pointer;transition:border-color .2s}
-.pill:hover{border-color:var(--ac)}
-.hero{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;
-  max-width:1180px;width:100%;margin:0 auto;padding:12px clamp(18px,5vw,56px) 48px}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.stage{order:-1;max-width:420px;margin-inline:auto}}
-h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
-[lang="en"] h1{font-weight:700;letter-spacing:-.03em}
-.lead{color:var(--mut);margin:0 0 28px;max-width:34ch;font-size:1.05rem}
-.panel{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:440px}
-.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px;margin-bottom:18px}
-.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;cursor:pointer;color:var(--mut);font-weight:500}
-.tabs button[aria-selected="true"]{background:var(--s2);color:var(--tx)}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:.92rem;color:var(--mut);font-weight:500}
-input[type=text],input[type=password]{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx)}
-input::placeholder{color:#555d85}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem}
+.brand img{width:40px;height:40px;border-radius:10px}
+.lang{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+.lang:hover{border-color:var(--accent)}
+main{max-width:520px;margin:clamp(12px,6vh,64px) auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.3;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.tabs{display:flex;gap:4px;background:#E7E9F3;padding:4px;border-radius:14px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:500;padding:10px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(18,20,28,.12)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid #B9BFFF;outline-offset:2px}
 input[dir="ltr"]{text-align:left}
-.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:700;cursor:pointer;transition:transform .15s}
-.btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn.primary{background:var(--ac);color:var(--ac-ink)}
-.btn.ghost{background:var(--s2);color:var(--tx);border:1px solid var(--line)}
-.msg{min-height:1.4em;font-size:.9rem;color:var(--danger)}
-.linkbox{display:grid;gap:6px}
-.linkbox code{display:block;direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.78rem;overflow-wrap:anywhere;color:var(--mut)}
-.row{display:flex;gap:8px}
-.row .btn{flex:1}
-
-/* Hub stage — a quiet, looping preview of the product */
-.stage{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin-inline:auto;display:grid;grid-template-columns:3fr 2fr;grid-template-rows:3fr 2fr;gap:12px;padding:16px;
-  background:var(--s1);border:1px solid var(--line);border-radius:28px}
-.mock{border-radius:18px;background:var(--s2);position:relative;overflow:hidden;display:grid;place-items:center}
-.mock.share{grid-column:1/3;align-content:start;justify-items:start;padding:16px;gap:10px;background:#0E1330}
-.mock.share i{display:block;height:9px;border-radius:5px;background:#27305E}
-.mock.share i:nth-child(1){width:34%;background:var(--ac)}
-.mock.share i:nth-child(2){width:78%}.mock.share i:nth-child(3){width:64%}.mock.share i:nth-child(4){width:71%}.mock.share i:nth-child(5){width:46%}
-.mock.share i{transform-origin:left;animation:type 6s ease-in-out infinite}
-[dir="rtl"] .mock.share i{transform-origin:right}
-.mock.share i:nth-child(3){animation-delay:.4s}.mock.share i:nth-child(4){animation-delay:.8s}.mock.share i:nth-child(5){animation-delay:1.2s}
-@keyframes type{0%,8%{transform:scaleX(.15)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(.15)}}
-.mock .badge{position:absolute;inset-block-end:10px;inset-inline-start:12px;font-size:.75rem;color:var(--mut)}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.3rem;background:#2C3570;position:relative}
-.av.w{background:#6B4A22;color:var(--warm)}
-.av.talk::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--ac);animation:ring 2.2s ease-out infinite}
-@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-@media(prefers-reduced-motion:reduce){.mock.share i,.av.talk::after{animation:none}}
-
-/* ---------- Pre-join ---------- */
-#pre{min-height:100%;display:flex;flex-direction:column}
-.prewrap{flex:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1040px;width:100%;margin:0 auto;padding:12px clamp(18px,5vw,40px) 40px}
-@media(max-width:820px){.prewrap{grid-template-columns:1fr}}
-.preview{position:relative;aspect-ratio:16/10;background:var(--s2);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
-.preview video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.preview .av{position:absolute;inset:0;margin:auto;width:92px;height:92px;font-size:2.2rem}
-.preview.hasvid .av{display:none}
-.preview .tg{position:absolute;inset-block-end:12px;inset-inline:0;display:flex;justify-content:center;gap:10px}
-.who{color:var(--mut);margin:0 0 4px}
-.pre h2{font-size:clamp(1.5rem,3.6vw,2.2rem);line-height:1.3;margin:0 0 6px;font-weight:800}
-.chip{display:inline-block;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.82rem;color:var(--warm);margin-bottom:18px}
-.pre .btn.primary{width:100%;padding:15px;font-size:1.05rem}
-
-/* ---------- Room ---------- */
-#room{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-.rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
-.rbar .brand img{width:30px;height:30px;border-radius:9px}
-.rbar .brand{font-size:1rem}
-.meta{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.9rem;min-width:0}
-.meta b{color:var(--tx);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}
-.meta .dot{width:8px;height:8px;border-radius:50%;background:#3DDC97}
-#grid{flex:1;min-height:0;display:grid;gap:10px;padding:6px 12px 92px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));grid-auto-rows:minmax(0,1fr)}
-#grid[data-n="1"]{grid-template-columns:minmax(0,980px);justify-content:center}
-.tile{position:relative;background:var(--s2);border-radius:18px;overflow:hidden;min-height:0;border:1px solid var(--line)}
-.tile video{width:100%;height:100%;object-fit:cover;background:#000}
-.tile.me video{transform:scaleX(-1)}
-.tile.sharing video{object-fit:contain;transform:none}
-.tile .av{position:absolute;inset:0;margin:auto;width:84px;height:84px;font-size:2rem}
-.tile:not(.novid) .av{display:none}
-.tile.novid video{visibility:hidden}
-.tile .nm{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;align-items:center;gap:6px;background:rgba(10,13,26,.72);padding:3px 12px;border-radius:999px;font-size:.85rem}
-.tile .nm svg{width:14px;height:14px;color:var(--danger);display:none}
-.tile.muted .nm svg{display:block}
-.tile.host .nm::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--warm)}
-.dock{position:fixed;inset-inline:0;inset-block-end:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
-.dockin{pointer-events:auto;display:flex;gap:8px;padding:8px;background:rgba(18,23,48,.92);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(10px)}
-.ib{width:48px;height:48px;border-radius:50%;border:0;background:var(--s2);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}
-.ib:hover{background:#252D5C}.ib:active{transform:scale(.94)}
-.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ib .slash{display:none}
-.ib.off{background:#4A2030;color:#FFB4B4}.ib.off .slash{display:block}
-.ib.on{background:var(--ac);color:var(--ac-ink)}
-.ib.leave{background:var(--danger);color:#2A0A0A;width:auto;padding-inline:20px;border-radius:999px}
-.tg .ib{background:rgba(10,13,26,.72)}
-#toast{position:fixed;inset-inline:0;inset-block-start:64px;text-align:center;pointer-events:none}
-#toast span{display:inline-block;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:.9rem}
-
-/* ---------- Status screens ---------- */
-#end{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px}
-#end .box{max-width:420px}
-#end h2{margin:0 0 8px;font-size:1.7rem}
-#end p{color:var(--mut);margin:0 0 22px}
-
-/* ---------- Polish + responsive overrides ---------- */
-body{min-height:100dvh}
-#room{height:100dvh}
-.panel,.stage{box-shadow:0 24px 64px rgba(0,0,0,.35)}
-.btn.primary:hover{filter:brightness(1.08)}
-.tile{transition:border-color .2s}
-.tile.host{border-color:#3B3F6B}
-.hero{padding-bottom:max(48px,env(safe-area-inset-bottom))}
-@media(max-width:900px){
-  .hero{gap:28px;padding-top:4px}
-  .stage{order:2;max-width:380px}
-  .panel,.lead{max-width:none}
-  .lead{margin-bottom:22px}
-}
-@media(max-width:560px){
-  .top{padding:14px 16px}
-  h1{font-size:1.95rem}
-  .lead{font-size:1rem}
-  .panel{padding:16px;border-radius:18px}
-  .stage{padding:10px;gap:8px;border-radius:22px;max-width:320px}
-  .av{width:44px;height:44px;font-size:1.05rem}
-  .prewrap{padding-top:0;gap:18px}
-  .preview{border-radius:18px;aspect-ratio:4/3}
-  .rbar{padding:8px 12px}
-  .rbar .brand span,#rCount{display:none}
-  .meta b{max-width:30vw}
-  #grid{padding:4px 8px 92px;gap:8px;grid-template-columns:1fr}
-  #grid[data-n="3"],#grid[data-n="4"],#grid[data-n="5"]{grid-template-columns:1fr 1fr}
-  .tile{border-radius:14px}
-  .tile .av{width:56px;height:56px;font-size:1.3rem}
-  .tile .nm{font-size:.78rem;padding:2px 9px;inset-block-end:6px;inset-inline-start:6px}
-  .dockin{gap:6px;padding:6px;max-width:calc(100vw - 20px)}
-  .ib{width:44px;height:44px}
-  .ib svg{width:20px;height:20px}
-  .ib.leave{padding-inline:14px;font-size:.9rem}
-}
-@media(max-height:480px) and (orientation:landscape){
-  .rbar{padding:4px 12px}
-  #grid{padding-bottom:76px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-  .ib{width:40px;height:40px}
-}
+.primary{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;padding:13px;border-radius:12px;cursor:pointer;transition:transform .15s ease}
+.primary:active{transform:scale(.98)}
+.primary:disabled{opacity:.6;cursor:wait}
+.msg{min-height:1.5em;font-size:.92rem;color:var(--danger)}
+.hidden{display:none!important}
+/* Meeting view */
+#meeting{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--ink);z-index:10}
+#meeting .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;background:#0C0E14;color:#fff}
+#meeting .bar .brand img{width:32px;height:32px}
+#meeting .bar button{border:1px solid #3A3F52;background:transparent;color:#fff;border-radius:999px;padding:5px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+#meeting rtk-meeting{flex:1;min-height:0;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ============ HUB ============ -->
-<div id="hub" class="hidden">
-  <div class="top">
-    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand"></span></div>
-    <button class="pill langBtn" type="button"></button>
-  </div>
-  <div class="hero">
-    <div>
-      <h1 data-i18n="heroTitle"></h1>
-      <p class="lead" data-i18n="heroSub"></p>
-      <div class="panel">
-        <div class="tabs" role="tablist">
-          <button type="button" role="tab" id="tabJoin" aria-selected="true" data-i18n="tabJoin"></button>
-          <button type="button" role="tab" id="tabCreate" aria-selected="false" data-i18n="tabCreate"></button>
-        </div>
-        <form id="joinForm" autocomplete="off">
-          <label><span data-i18n="code"></span><input type="text" id="jCode" dir="ltr" required placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxx"></label>
-          <button class="btn primary" type="submit" data-i18n="continue"></button>
-          <div class="msg" id="jMsg" role="alert"></div>
-        </form>
-        <form id="createForm" class="hidden" autocomplete="off">
-          <label><span data-i18n="yourName"></span><input type="text" id="cName" required maxlength="60"></label>
-          <label><span data-i18n="topic"></span><input type="text" id="cTitle" maxlength="100"></label>
-          <label><span data-i18n="pass"></span><input type="password" id="cPass" dir="ltr" required></label>
-          <button class="btn primary" type="submit" data-i18n="createBtn"></button>
-          <div class="msg" id="cMsg" role="alert"></div>
-        </form>
-        <div id="created" class="hidden" style="display:grid;gap:14px">
-          <div class="linkbox"><label data-i18n="hostLink"></label><code id="hostCode"></code></div>
-          <div class="linkbox"><label data-i18n="guestLink"></label><code id="guestCode"></code></div>
-          <div class="row">
-            <button class="btn ghost" type="button" id="copyGuest" data-i18n="copyGuest"></button>
-            <button class="btn primary" type="button" id="enterHost" data-i18n="enterNow"></button>
-          </div>
-        </div>
-      </div>
+<div id="home">
+  <header>
+    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand">کالیمون</span></div>
+    <button class="lang" id="langBtn" type="button">English</button>
+  </header>
+
+  <main>
+    <h1 data-i18n="title"></h1>
+    <p class="sub" data-i18n="sub"></p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabJoin" aria-selected="true" data-i18n="tabJoin"></button>
+      <button type="button" role="tab" id="tabCreate" aria-selected="false" data-i18n="tabCreate"></button>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="mock share"><i></i><i></i><i></i><i></i><i></i><span class="badge" data-i18n="mockShare"></span></div>
-      <div class="mock"><div class="av talk" data-ini="1">ک</div></div>
-      <div class="mock"><div class="av w">M</div></div>
-    </div>
-  </div>
+
+    <form id="joinForm" autocomplete="off">
+      <label><span data-i18n="name"></span><input id="jName" required maxlength="60"></label>
+      <label><span data-i18n="code"></span><input id="jCode" dir="ltr" required placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
+      <button class="primary" type="submit" data-i18n="joinBtn"></button>
+      <div class="msg" id="jMsg" role="alert"></div>
+    </form>
+
+    <form id="createForm" class="hidden" autocomplete="off">
+      <label><span data-i18n="name"></span><input id="cName" required maxlength="60"></label>
+      <label><span data-i18n="topic"></span><input id="cTitle" maxlength="100"></label>
+      <label><span data-i18n="pass"></span><input id="cPass" type="password" dir="ltr" required></label>
+      <button class="primary" type="submit" data-i18n="createBtn"></button>
+      <div class="msg" id="cMsg" role="alert"></div>
+    </form>
+  </main>
 </div>
 
-<!-- ============ PRE-JOIN ============ -->
-<div id="pre" class="pre hidden">
-  <div class="top">
-    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand"></span></div>
-    <button class="pill langBtn" type="button"></button>
+<div id="meeting" class="hidden">
+  <div class="bar">
+    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand">کالیمون</span></div>
+    <button type="button" id="copyBtn" data-i18n="copy"></button>
   </div>
-  <div class="prewrap">
-    <div class="preview" id="preview">
-      <video id="pv" autoplay playsinline muted></video>
-      <div class="av" id="pAv">?</div>
-      <div class="tg">
-        <button class="ib" id="pMic" type="button" data-i18n-title="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
-        <button class="ib" id="pCam" type="button" data-i18n-title="cam"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/><path class="slash" d="M4 4l16 16"/></svg></button>
-      </div>
-    </div>
-    <div>
-      <p class="who" id="pHello"></p>
-      <h2 id="pTitle"></h2>
-      <span class="chip hidden" id="pRole"></span>
-      <label id="pNameWrap" class="hidden" style="margin-bottom:16px"><span data-i18n="yourName"></span><input type="text" id="pName" maxlength="60" autocomplete="off"></label>
-      <div class="msg" id="pMsg" role="alert"></div>
-      <button class="btn primary" type="button" id="joinBtn" data-i18n="joinNow"></button>
-    </div>
-  </div>
+  <rtk-meeting id="rtk" show-setup-screen="true" mode="fill"></rtk-meeting>
 </div>
-
-<!-- ============ ROOM ============ -->
-<div id="room" class="hidden">
-  <div class="rbar">
-    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand"></span></div>
-    <div class="meta"><span class="dot"></span><b id="rTitle"></b><span id="rTime">00:00</span><span id="rCount"></span></div>
-    <button class="pill langBtn" type="button"></button>
-  </div>
-  <div id="grid" data-n="1"></div>
-  <div id="toast"></div>
-  <div class="dock"><div class="dockin">
-    <button class="ib" id="micBtn" type="button" data-i18n-title="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
-    <button class="ib" id="camBtn" type="button" data-i18n-title="cam"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/><path class="slash" d="M4 4l16 16"/></svg></button>
-    <button class="ib" id="shareBtn" type="button" data-i18n-title="share"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
-    <button class="ib" id="copyBtn" type="button" data-i18n-title="invite"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg></button>
-    <button class="ib leave" id="leaveBtn" type="button" data-i18n="leave"></button>
-    <button class="ib leave hidden" id="endBtn" type="button" data-i18n="endAll"></button>
-  </div></div>
-</div>
-
-<!-- ============ END / ERROR ============ -->
-<div id="end" class="hidden"><div class="box">
-  <h2 id="eTitle"></h2><p id="eText"></p>
-  <button class="btn primary" type="button" id="eBtn"></button>
-</div></div>
 
 <script>
-/* ================= i18n ================= */
+/* ---------- i18n ---------- */
 const T = {
- fa:{brand:"کالیمون",heroTitle:"جلسه آنلاین، بدون نصب و بدون دردسر",heroSub:"مشاوره تصویری با اشتراک صفحه، مستقیم در مرورگر.",
-  tabJoin:"ورود با کد",tabCreate:"ساخت جلسه",code:"کد جلسه",continue:"ادامه",yourName:"نام شما",topic:"عنوان جلسه (اختیاری)",pass:"رمز مدیریت",
-  createBtn:"ساخت جلسه",hostLink:"لینک ورود شما (مدیر)",guestLink:"لینک دعوت (مهمان نام خود را وارد می‌کند)",copyGuest:"کپی لینک دعوت",enterNow:"ورود به جلسه",
-  mockShare:"اشتراک صفحه",hello:"سلام",readyTitle:"آماده‌اید؟",joinNow:"ورود به جلسه",host:"مدیر جلسه",
-  mic:"میکروفون",cam:"دوربین",share:"اشتراک صفحه",stopShare:"توقف اشتراک",invite:"کپی لینک دعوت",copied:"لینک کپی شد",leave:"خروج",endAll:"پایان برای همه",
-  you:"شما",wait:"لطفاً صبر کنید…",other:"English",people:"نفر",
-  errCode:"کد جلسه معتبر نیست.",errFull:"ظرفیت این جلسه تکمیل است.",errAuth:"رمز اشتباه است.",errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",
-  noMedia:"دسترسی به دوربین یا میکروفون ممکن نشد. می‌توانید فقط تماشا کنید.",lost:"اتصال قطع شد.",
-  badLinkT:"این لینک معتبر نیست",badLinkP:"لینک منقضی شده یا اشتباه است. از مدیر جلسه لینک جدید بخواهید.",
-  endedT:"جلسه تمام شد",endedP:"مدیر جلسه را برای همه پایان داد.",leftT:"از جلسه خارج شدید",leftP:"هر وقت خواستید می‌توانید دوباره وارد شوید.",
-  fullT:"ظرفیت جلسه تکمیل است",fullP:"حداکثر ۵ نفر می‌توانند همزمان حاضر باشند.",back:"بازگشت",rejoin:"ورود دوباره",confirmEnd:"جلسه برای همه پایان یابد؟"},
- en:{brand:"Kalimon",heroTitle:"Online meetings. No installs, no fuss.",heroSub:"Video consultations with screen sharing, right in the browser.",
-  tabJoin:"Join with code",tabCreate:"Create meeting",code:"Meeting code",continue:"Continue",yourName:"Your name",topic:"Meeting title (optional)",pass:"Admin password",
-  createBtn:"Create meeting",hostLink:"Your link (host)",guestLink:"Invite link (guest enters their name)",copyGuest:"Copy invite link",enterNow:"Enter meeting",
-  mockShare:"Screen sharing",hello:"Hello",readyTitle:"Ready to join?",joinNow:"Join meeting",host:"Host",
-  mic:"Microphone",cam:"Camera",share:"Share screen",stopShare:"Stop sharing",invite:"Copy invite link",copied:"Link copied",leave:"Leave",endAll:"End for everyone",
-  you:"You",wait:"Please wait…",other:"فارسی",people:"people",
-  errCode:"This meeting code is not valid.",errFull:"This meeting is full.",errAuth:"Wrong password.",errGeneric:"Something went wrong. Please try again.",
-  noMedia:"Camera or microphone unavailable. You can still watch.",lost:"Connection lost.",
-  badLinkT:"This link isn't valid",badLinkP:"The link has expired or is wrong. Ask the host for a new one.",
-  endedT:"The meeting has ended",endedP:"The host ended the meeting for everyone.",leftT:"You left the meeting",leftP:"You can rejoin any time.",
-  fullT:"This meeting is full",fullP:"Up to 5 people can be in a meeting at once.",back:"Back",rejoin:"Rejoin",confirmEnd:"End the meeting for everyone?"}
+  fa:{brand:"کالیمون",title:"جلسه آنلاین کالیمون",sub:"ورود به جلسه مشاوره یا ساخت یک جلسه جدید.",
+    tabJoin:"پیوستن به جلسه",tabCreate:"ساخت جلسه",name:"نام شما",code:"کد جلسه",topic:"عنوان جلسه (اختیاری)",
+    pass:"رمز ساخت جلسه",joinBtn:"ورود به جلسه",createBtn:"ساخت جلسه و ورود",copy:"کپی لینک دعوت",copied:"کپی شد",
+    errCode:"کد جلسه معتبر نیست.",errFull:"ظرفیت این جلسه تکمیل است.",errAuth:"رمز اشتباه است.",
+    errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",wait:"لطفاً صبر کنید…",other:"English"},
+  en:{brand:"Kalimon",title:"Kalimon Meet",sub:"Join a consultation session or create a new one.",
+    tabJoin:"Join a meeting",tabCreate:"Create a meeting",name:"Your name",code:"Meeting code",topic:"Meeting title (optional)",
+    pass:"Creation password",joinBtn:"Join meeting",createBtn:"Create and enter",copy:"Copy invite link",copied:"Copied",
+    errCode:"This meeting code is not valid.",errFull:"This meeting is full.",errAuth:"Wrong password.",
+    errGeneric:"Something went wrong. Please try again.",wait:"Please wait…",other:"فارسی"}
 };
-let lang = localStorage.getItem("km_lang") || "fa";
+let lang = localStorage.getItem("km_lang") || ((navigator.language||"").startsWith("fa") ? "fa" : "fa");
 const t = k => T[lang][k];
-const $ = id => document.getElementById(id);
-const ini = n => (n||"?").trim().split(/\s+/).slice(0,2).map(w=>[...w][0]).join("") || "?";
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
-  document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", t(el.dataset.i18nTitle)); });
-  document.querySelectorAll(".langBtn").forEach(b => b.textContent = t("other"));
+  document.getElementById("langBtn").textContent = t("other");
   document.title = lang === "fa" ? "کالیمون | جلسه آنلاین" : "Kalimon Meet";
-  if(S.view === "pre") paintPre();
-  if(S.view === "room"){ paintAll(); countText(); }
 }
-document.addEventListener("click", e => { if(e.target.closest(".langBtn")){ lang = lang === "fa" ? "en" : "fa"; localStorage.setItem("km_lang", lang); applyLang(); } });
+document.getElementById("langBtn").onclick = () => { lang = lang === "fa" ? "en" : "fa"; localStorage.setItem("km_lang", lang); applyLang(); };
 
-/* ================= State ================= */
-const S = { view:"", token:"", code:"", name:"", title:"", role:"guest", manual:false,
-  ws:null, myId:null, peers:new Map(), cam:null, mic:null, screen:null,
-  camOn:true, micOn:true, sharing:false, iceServers:[], started:0, timer:null, joined:false };
-function show(v){ S.view = v; for(const id of ["hub","pre","room","end"]) $(id).classList.toggle("hidden", id !== v); }
-function endScreen(title, text, btnLabel, action){
-  show("end"); $("eTitle").textContent = title; $("eText").textContent = text;
-  $("eBtn").textContent = btnLabel; $("eBtn").onclick = action;
+/* ---------- tabs ---------- */
+const $ = id => document.getElementById(id);
+function showTab(which){
+  const join = which === "join";
+  $("joinForm").classList.toggle("hidden", !join);
+  $("createForm").classList.toggle("hidden", join);
+  $("tabJoin").setAttribute("aria-selected", join);
+  $("tabCreate").setAttribute("aria-selected", !join);
 }
+$("tabJoin").onclick = () => showTab("join");
+$("tabCreate").onclick = () => showTab("create");
+
+/* ---------- API ---------- */
 async function api(path, data){
   const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
   const j = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(j.error || "server");
   return j;
 }
+function errText(e){
+  return ({invalid_meeting:t("errCode"), full:t("errFull"), unauthorized:t("errAuth")})[e.message] || t("errGeneric");
+}
+
+/* ---------- UI Kit loader (only when entering a meeting) ---------- */
+let kitReady;
+function loadKit(){
+  kitReady ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit@latest/dist/browser.js";
+    s.onload = async () => {
+      try {
+        const m = await import("https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@latest/loader/index.es2017.js");
+        m.defineCustomElements();
+        resolve();
+      } catch(e){ reject(e); }
+    };
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return kitReady;
+}
+
+let currentMeetingId = "";
+async function enterMeeting(token, meetingId){
+  await loadKit();
+  currentMeetingId = meetingId;
+  const meeting = await RealtimeKitClient.init({ authToken: token, defaults:{audio:false, video:false} });
+  $("home").classList.add("hidden");
+  $("meeting").classList.remove("hidden");
+  $("rtk").meeting = meeting;
+  history.replaceState(null, "", "/?m=" + meetingId);
+}
+
+/* ---------- forms ---------- */
 async function run(btn, msgEl, fn){
-  const label = btn.textContent; btn.disabled = true; btn.textContent = t("wait"); msgEl.textContent = "";
-  try{ await fn(); }
-  catch(e){ msgEl.textContent = ({invalid:t("errCode"),unauthorized:t("errAuth")})[e.message] || t("errGeneric"); }
-  finally{ btn.disabled = false; btn.textContent = label; }
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = t("wait"); msgEl.textContent = "";
+  try { await fn(); }
+  catch(e){ msgEl.textContent = errText(e); }
+  finally { btn.disabled = false; btn.textContent = label; }
 }
-
-/* ================= Hub ================= */
-function showTab(join){
-  $("joinForm").classList.toggle("hidden", !join);
-  $("createForm").classList.toggle("hidden", join);
-  $("created").classList.add("hidden");
-  $("tabJoin").setAttribute("aria-selected", join); $("tabCreate").setAttribute("aria-selected", !join);
-}
-$("tabJoin").onclick = () => showTab(true);
-$("tabCreate").onclick = () => showTab(false);
-
-$("joinForm").onsubmit = e => { e.preventDefault();
-  const code = $("jCode").value.trim();
-  if(!/^[0-9a-f]{12}-[0-9a-f]{16}$/.test(code)){ $("jMsg").textContent = t("errCode"); return; }
-  S.code = code; S.token = ""; S.manual = true; S.role = "guest"; S.title = ""; S.name = "";
-  openPre();
+$("joinForm").onsubmit = e => {
+  e.preventDefault();
+  run(e.submitter, $("jMsg"), async () => {
+    const meetingId = $("jCode").value.trim();
+    const { token } = await api("/api/join", { meetingId, name:$("jName").value.trim() });
+    await enterMeeting(token, meetingId);
+  });
 };
-$("createForm").onsubmit = e => { e.preventDefault();
+$("createForm").onsubmit = e => {
+  e.preventDefault();
   run(e.submitter, $("cMsg"), async () => {
-    const r = await api("/api/create", {name:$("cName").value.trim(), title:$("cTitle").value.trim(), password:$("cPass").value});
-    $("createForm").classList.add("hidden"); $("created").classList.remove("hidden");
-    $("hostCode").textContent = r.hostUrl; $("guestCode").textContent = `${location.origin}/?m=${r.code}`;
-    $("enterHost").onclick = () => location.href = r.hostUrl;
-    $("copyGuest").onclick = async () => { await navigator.clipboard.writeText($("guestCode").textContent);
-      $("copyGuest").textContent = t("copied"); setTimeout(() => $("copyGuest").textContent = t("copyGuest"), 1500); };
+    const { token, meetingId } = await api("/api/create", {
+      name:$("cName").value.trim(), title:$("cTitle").value.trim(), password:$("cPass").value
+    });
+    await enterMeeting(token, meetingId);
   });
 };
-
-/* ================= Pre-join ================= */
-function paintPre(){
-  const nm = S.name || "";
-  $("pHello").textContent = nm ? `${t("hello")} ${nm}` : "";
-  $("pTitle").textContent = S.title || t("readyTitle");
-  $("pRole").textContent = t("host"); $("pRole").classList.toggle("hidden", S.role !== "host");
-  $("pAv").textContent = ini(S.manual ? $("pName").value : nm);
-  $("pNameWrap").classList.toggle("hidden", !S.manual);
-  $("pMic").classList.toggle("off", !(S.mic && S.micOn)); $("pCam").classList.toggle("off", !(S.cam && S.camOn));
-  $("preview").classList.toggle("hasvid", !!(S.cam && S.camOn));
-}
-async function getMedia(){
-  const tries = [{audio:true, video:{width:{ideal:640}, height:{ideal:360}, frameRate:{ideal:24, max:30}}}, {audio:true}];
-  for(const c of tries){
-    try{
-      const s = await navigator.mediaDevices.getUserMedia(c);
-      S.mic = s.getAudioTracks()[0] || null; S.cam = s.getVideoTracks()[0] || null; return true;
-    }catch{}
-  }
-  return false;
-}
-async function openPre(){
-  show("pre"); applyLang();
-  $("pMsg").textContent = "";
-  if(!S.mic && !S.cam){
-    const ok = await getMedia();
-    if(!ok) $("pMsg").textContent = t("noMedia");
-  }
-  $("pv").srcObject = S.cam ? new MediaStream([S.cam]) : null;
-  paintPre();
-}
-$("pName").oninput = () => { $("pAv").textContent = ini($("pName").value); };
-$("pMic").onclick = () => { if(!S.mic) return; S.micOn = !S.micOn; S.mic.enabled = S.micOn; paintPre(); };
-$("pCam").onclick = () => { if(!S.cam) return; S.camOn = !S.camOn; S.cam.enabled = S.camOn; paintPre(); };
-
-$("joinBtn").onclick = async () => {
-  if(S.manual){
-    const n = $("pName").value.trim().slice(0,60);
-    if(!n){ $("pName").focus(); return; }
-    S.name = n;
-  }
-  const b = $("joinBtn"), label = b.textContent; b.disabled = true; b.textContent = t("wait");
-  try{ await connect(); }
-  catch(e){
-    b.disabled = false; b.textContent = label;
-    $("pMsg").textContent = e.message === "full" ? t("errFull") : e.message === "ended" ? t("endedP") : t("errCode");
-  }
+$("copyBtn").onclick = async () => {
+  await navigator.clipboard.writeText(location.origin + "/?m=" + currentMeetingId);
+  const b = $("copyBtn"); b.textContent = t("copied");
+  setTimeout(() => b.textContent = t("copy"), 1500);
 };
 
-/* ================= Room ================= */
-function tileFor(id, p, stream){
-  let el = $("t-"+id);
-  if(!el){
-    el = document.createElement("div"); el.className = "tile" + (id === "me" ? " me" : ""); el.id = "t-"+id;
-    el.innerHTML = '<video autoplay playsinline></video><div class="av"></div><div class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M4 4l16 16"/></svg><span></span></div>';
-    if(id === "me") el.querySelector("video").muted = true;
-    $("grid").appendChild(el);
-  }
-  el._p = p; if(stream) el.querySelector("video").srcObject = stream;
-  paintTile(el); return el;
-}
-function paintTile(el){
-  const p = el._p, me = el.id === "t-me";
-  el.querySelector(".av").textContent = ini(p.name);
-  el.querySelector(".nm span").textContent = p.name + (me ? ` (${t("you")})` : "");
-  el.classList.toggle("novid", !(p.cam || p.share));
-  el.classList.toggle("sharing", !!p.share);
-  el.classList.toggle("muted", !p.mic);
-  el.classList.toggle("host", p.role === "host");
-}
-function paintAll(){ document.querySelectorAll(".tile").forEach(paintTile); $("shareBtn").title = t(S.sharing ? "stopShare" : "share"); }
-function countText(){ const n = S.peers.size + 1; $("rCount").textContent = `· ${n} ${t("people")}`; $("grid").dataset.n = n; }
-function me(){ return { id:S.myId, name:S.name, role:S.role, cam:!!(S.cam && S.camOn), mic:!!(S.mic && S.micOn), share:S.sharing }; }
-function sendState(){
-  const m = me(); S.ws.send(JSON.stringify({type:"state", cam:m.cam, mic:m.mic, share:m.share}));
-  const el = $("t-me"); if(el){ el._p = m; paintTile(el); }
-}
-function sig(to, data){ S.ws.send(JSON.stringify({type:"signal", to, data})); }
-
-function createPeer(p){
-  if(S.peers.has(p.id)) return;
-  const pc = new RTCPeerConnection({ iceServers:S.iceServers });
-  const st = { pc, info:p, polite:S.myId < p.id, making:false, ignore:false, stream:new MediaStream() };
-  S.peers.set(p.id, st);
-  st.audio = pc.addTransceiver("audio", {direction:"sendrecv"});
-  st.video = pc.addTransceiver("video", {direction:"sendrecv"});
-  if(S.mic) st.audio.sender.replaceTrack(S.mic);
-  const vt = S.sharing ? S.screen : S.cam; if(vt) st.video.sender.replaceTrack(vt);
-  pc.ontrack = e => st.stream.addTrack(e.track);
-  pc.onicecandidate = e => { if(e.candidate) sig(p.id, {candidate:e.candidate}); };
-  pc.onnegotiationneeded = async () => {
-    try{ st.making = true; await pc.setLocalDescription(); sig(p.id, {description:pc.localDescription}); }
-    catch(err){ console.warn(err); } finally{ st.making = false; }
-  };
-  pc.oniceconnectionstatechange = () => { if(pc.iceConnectionState === "failed") pc.restartIce(); };
-  tileFor(p.id, p, st.stream); countText();
-}
-async function onSignal(from, data){
-  const st = S.peers.get(from); if(!st) return; const pc = st.pc;
-  try{
-    if(data.description){
-      const d = data.description;
-      const collision = d.type === "offer" && (st.making || pc.signalingState !== "stable");
-      st.ignore = !st.polite && collision; if(st.ignore) return;
-      await pc.setRemoteDescription(d);
-      if(d.type === "offer"){ await pc.setLocalDescription(); sig(from, {description:pc.localDescription}); }
-    }else if(data.candidate){
-      try{ await pc.addIceCandidate(data.candidate); }catch(e){ if(!st.ignore) throw e; }
-    }
-  }catch(err){ console.warn("signal", err); }
-}
-function removePeer(id){
-  const st = S.peers.get(id); if(!st) return;
-  st.pc.close(); S.peers.delete(id); $("t-"+id)?.remove(); countText();
-}
-function toast(text){ $("toast").innerHTML = `<span></span>`; $("toast").firstChild.textContent = text; setTimeout(() => $("toast").innerHTML = "", 1800); }
-
-async function connect(){
-  S.iceServers = (await (await fetch("/api/ice")).json()).iceServers;
-  const proto = location.protocol === "https:" ? "wss" : "ws";
-  const qs = S.token ? `token=${encodeURIComponent(S.token)}` : `code=${S.code}&name=${encodeURIComponent(S.name)}`;
-  const ws = new WebSocket(`${proto}://${location.host}/ws?${qs}`); S.ws = ws;
-  const first = await new Promise((res, rej) => {
-    ws.onmessage = e => res(JSON.parse(e.data));
-    ws.onerror = () => rej(new Error("invalid")); ws.onclose = () => rej(new Error("invalid"));
-  });
-  if(first.type === "full" || first.type === "ended") throw new Error(first.type);
-
-  S.myId = first.me.id; S.role = first.me.role; S.joined = true;
-  show("room"); $("rTitle").textContent = S.title || t("brand");
-  $("endBtn").classList.toggle("hidden", S.role !== "host");
-  history.replaceState(null, "", S.token ? location.pathname : "/?m=" + S.code);
-  tileFor("me", me(), new MediaStream(S.cam ? [S.cam] : []));
-  first.peers.forEach(createPeer);
-  countText(); setBtns();
-  S.started = Date.now(); S.timer = setInterval(() => {
-    const s = Math.floor((Date.now() - S.started) / 1000);
-    $("rTime").textContent = String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
-  }, 1000);
-  sendState();
-
-  ws.onmessage = e => {
-    const m = JSON.parse(e.data);
-    if(m.type === "peer-joined") createPeer(m.peer);
-    else if(m.type === "peer-left") removePeer(m.id);
-    else if(m.type === "signal") onSignal(m.from, m.data);
-    else if(m.type === "state"){ const st = S.peers.get(m.id); if(st){ Object.assign(st.info, {cam:m.cam, mic:m.mic, share:m.share}); const el = $("t-"+m.id); el._p = st.info; paintTile(el); } }
-    else if(m.type === "ended"){ cleanup(); endScreen(t("endedT"), t("endedP"), t("back"), () => location.href = "/"); }
-  };
-  ws.onclose = () => { if(S.joined){ toast(t("lost")); } };
-}
-function cleanup(){
-  S.joined = false; clearInterval(S.timer);
-  try{ S.ws.close(); }catch{}
-  S.peers.forEach((_, id) => removePeer(id));
-  [S.cam, S.mic, S.screen].forEach(x => x && x.stop()); S.cam = S.mic = S.screen = null;
-}
-
-/* ================= Controls ================= */
-function setBtns(){
-  $("micBtn").classList.toggle("off", !(S.mic && S.micOn));
-  $("camBtn").classList.toggle("off", !(S.cam && S.camOn));
-  $("shareBtn").classList.toggle("on", S.sharing);
-  $("shareBtn").title = t(S.sharing ? "stopShare" : "share");
-}
-$("micBtn").onclick = () => { if(!S.mic) return; S.micOn = !S.micOn; S.mic.enabled = S.micOn; setBtns(); sendState(); };
-$("camBtn").onclick = () => { if(!S.cam) return; S.camOn = !S.camOn; S.cam.enabled = S.camOn; setBtns(); sendState(); };
-function outgoing(track){
-  S.peers.forEach(st => st.video.sender.replaceTrack(track));
-  $("t-me").querySelector("video").srcObject = new MediaStream(track ? [track] : []);
-}
-async function startShare(){
-  if(!navigator.mediaDevices.getDisplayMedia) return;
-  try{
-    const s = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15, max:30}}, audio:false});
-    S.screen = s.getVideoTracks()[0]; S.sharing = true; S.screen.onended = stopShare;
-    outgoing(S.screen); setBtns(); sendState();
-  }catch{}
-}
-function stopShare(){
-  if(!S.sharing) return;
-  S.sharing = false; S.screen && S.screen.stop(); S.screen = null;
-  outgoing(S.cam); setBtns(); sendState();
-}
-$("shareBtn").onclick = () => S.sharing ? stopShare() : startShare();
-$("copyBtn").onclick = async () => { await navigator.clipboard.writeText(`${location.origin}/?m=${S.code}`); toast(t("copied")); };
-$("leaveBtn").onclick = () => { cleanup(); endScreen(t("leftT"), t("leftP"), t("rejoin"), () => location.reload()); };
-$("endBtn").onclick = () => { if(confirm(t("confirmEnd"))){ S.ws.send(JSON.stringify({type:"end"})); } };
-window.addEventListener("beforeunload", () => { try{ S.ws.close(); }catch{} });
-
-/* ================= Boot ================= */
-(async function boot(){
-  const m = location.pathname.match(/^\/j\/(.+)$/);
-  if(m){
-    S.token = decodeURIComponent(m[1]);
-    try{
-      const r = await fetch("/api/session?token=" + encodeURIComponent(S.token));
-      if(!r.ok) throw 0;
-      const j = await r.json();
-      Object.assign(S, {name:j.name, role:j.role, title:j.title, code:j.code, manual:false});
-      applyLang(); openPre();
-    }catch{
-      applyLang(); endScreen(t("badLinkT"), t("badLinkP"), t("back"), () => location.href = "/");
-    }
-    return;
-  }
-  const pre = new URLSearchParams(location.search).get("m");
-  if(pre) $("jCode").value = pre;
-  show("hub"); applyLang();
-})();
+/* ---------- init ---------- */
+const prefill = new URLSearchParams(location.search).get("m");
+if(prefill){ $("jCode").value = prefill; }
+applyLang();
 </script>
 </body>
 </html>
