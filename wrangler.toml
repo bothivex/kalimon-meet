@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/ws"]
+run_worker_first = ["/api/*", "/ws", "/j/*"]
 
 [[durable_objects.bindings]]
 name = "ROOM"
@@ -21,6 +21,7 @@ TURN_URL = ""
 TURN_USER = ""
 TURN_PASS = ""
 
-# Secrets (set with: npx wrangler secret put NAME)
-#   CREATE_PASSWORD  -> password required to create a meeting
-#   ROOM_SECRET      -> any long random string (signs meeting codes)
+# Secrets (Cloudflare dashboard -> Worker -> Settings -> Variables and Secrets -> type "Secret"):
+#   CREATE_PASSWORD  -> password for manual meeting creation in the hub
+#   ROOM_SECRET      -> long random string (signs meeting codes and join links)
+#   API_KEY          -> long random string used by your CRM backend (Bearer token)
