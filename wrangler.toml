@@ -1,0 +1,26 @@
+name = "kalimon-meet"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/ws"]
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
+
+[vars]
+# Optional: your own TURN server (e.g. coturn on your VPS). Leave empty to use STUN only.
+TURN_URL = ""
+TURN_USER = ""
+TURN_PASS = ""
+
+# Secrets (set with: npx wrangler secret put NAME)
+#   CREATE_PASSWORD  -> password required to create a meeting
+#   ROOM_SECRET      -> any long random string (signs meeting codes)
