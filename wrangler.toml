@@ -24,4 +24,3 @@ TURN_PASS = ""
 # Secrets (Cloudflare dashboard -> Worker -> Settings -> Variables and Secrets -> type "Secret"):
 #   CREATE_PASSWORD  -> password for manual meeting creation in the hub
 #   ROOM_SECRET      -> long random string (signs meeting codes and join links)
-#   API_KEY          -> long random string used by your CRM backend (Bearer token)
