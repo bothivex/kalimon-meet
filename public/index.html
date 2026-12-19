@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalimon Meet | کالیمون</title>
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--ink:#12141C;--muted:#5C6070;--line:#DCDFEA;--panel:#fff;--accent:#3A46F0;--danger:#B3261E;
+  --font:"Vazirmatn","Sora",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7}
+[lang="en"] body{font-family:"Sora","Vazirmatn",system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,40px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem}
+.brand img{width:40px;height:40px;border-radius:10px}
+.lang{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 16px;font:inherit;cursor:pointer}
+.lang:hover{border-color:var(--accent)}
+main{max-width:520px;margin:clamp(12px,6vh,64px) auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.3;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.tabs{display:flex;gap:4px;background:#E7E9F3;padding:4px;border-radius:14px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:500;padding:10px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(18,20,28,.12)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:.95rem}
+input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid #B9BFFF;outline-offset:2px}
+input[dir="ltr"]{text-align:left}
+.primary{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:13px;border-radius:12px;cursor:pointer;transition:transform .15s ease}
+.primary:active{transform:scale(.98)}
+.primary:disabled{opacity:.6;cursor:wait}
+.msg{min-height:1.5em;font-size:.92rem;color:var(--danger)}
+.hidden{display:none!important}
+
+/* Meeting room */
+#room{position:fixed;inset:0;display:flex;flex-direction:column;background:#0C0E14;color:#fff;z-index:10}
+#room .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+#room .bar .brand img{width:32px;height:32px}
+#grid{flex:1;min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));grid-auto-rows:1fr}
+.tile{position:relative;background:#1B1F2B;border-radius:14px;overflow:hidden;min-height:0}
+.tile video{width:100%;height:100%;object-fit:contain;background:#000}
+.tile .nm{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(12,14,20,.7);padding:2px 10px;border-radius:999px;font-size:.85rem}
+.tile.me video{transform:scaleX(-1)}
+.tile.me.sharing video{transform:none}
+.controls{display:flex;justify-content:center;gap:10px;padding:12px;flex-wrap:wrap}
+.controls button{border:1px solid #3A3F52;background:#1B1F2B;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.controls button.off{background:#4A1D1B;border-color:#7A2B27}
+.controls .leave{background:#B3261E;border-color:#B3261E}
+#status{text-align:center;color:#9AA0B4;font-size:.9rem;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header>
+    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand"></span></div>
+    <button class="lang" id="langBtn" type="button"></button>
+  </header>
+  <main>
+    <h1 data-i18n="title"></h1>
+    <p class="sub" data-i18n="sub"></p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabJoin" aria-selected="true" data-i18n="tabJoin"></button>
+      <button type="button" role="tab" id="tabCreate" aria-selected="false" data-i18n="tabCreate"></button>
+    </div>
+    <form id="joinForm" autocomplete="off">
+      <label><span data-i18n="name"></span><input id="jName" required maxlength="60"></label>
+      <label><span data-i18n="code"></span><input id="jCode" dir="ltr" required placeholder="xxxxxxxxxxxx-xxxxxxxxxxxxxxxx"></label>
+      <button class="primary" type="submit" data-i18n="joinBtn"></button>
+      <div class="msg" id="jMsg" role="alert"></div>
+    </form>
+    <form id="createForm" class="hidden" autocomplete="off">
+      <label><span data-i18n="name"></span><input id="cName" required maxlength="60"></label>
+      <label><span data-i18n="pass"></span><input id="cPass" type="password" dir="ltr" required></label>
+      <button class="primary" type="submit" data-i18n="createBtn"></button>
+      <div class="msg" id="cMsg" role="alert"></div>
+    </form>
+  </main>
+</div>
+
+<div id="room" class="hidden">
+  <div class="bar">
+    <div class="brand"><img src="/logo.svg" alt=""><span data-i18n="brand"></span></div>
+    <div id="status" aria-live="polite"></div>
+  </div>
+  <div id="grid"></div>
+  <div class="controls">
+    <button type="button" id="micBtn" data-i18n="mic"></button>
+    <button type="button" id="camBtn" data-i18n="cam"></button>
+    <button type="button" id="shareBtn" aria-pressed="false" data-i18n="share"></button>
+    <button type="button" id="copyBtn" data-i18n="copy"></button>
+    <button type="button" id="leaveBtn" class="leave" data-i18n="leave"></button>
+  </div>
+</div>
+
+<script>
+/* ================= i18n ================= */
+const T = {
+  fa:{brand:"کالیمون",title:"جلسه آنلاین کالیمون",sub:"ورود به جلسه مشاوره یا ساخت یک جلسه جدید.",
+    tabJoin:"پیوستن به جلسه",tabCreate:"ساخت جلسه",name:"نام شما",code:"کد جلسه",pass:"رمز ساخت جلسه",
+    joinBtn:"ورود به جلسه",createBtn:"ساخت جلسه و ورود",mic:"میکروفون",cam:"دوربین",share:"اشتراک صفحه",stopShare:"توقف اشتراک",
+    copy:"کپی لینک دعوت",copied:"کپی شد",leave:"خروج",wait:"لطفاً صبر کنید…",other:"English",you:"شما",
+    errCode:"کد جلسه معتبر نیست.",errFull:"ظرفیت این جلسه تکمیل است.",errAuth:"رمز اشتباه است.",errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",
+    connecting:"در حال اتصال…",alone:"منتظر ورود بقیه…",noMedia:"دسترسی به دوربین/میکروفون ممکن نشد؛ فقط تماشا می‌کنید.",
+    lost:"اتصال قطع شد."},
+  en:{brand:"Kalimon",title:"Kalimon Meet",sub:"Join a consultation session or create a new one.",
+    tabJoin:"Join a meeting",tabCreate:"Create a meeting",name:"Your name",code:"Meeting code",pass:"Creation password",
+    joinBtn:"Join meeting",createBtn:"Create and enter",mic:"Mic",cam:"Camera",share:"Share screen",stopShare:"Stop sharing",
+    copy:"Copy invite link",copied:"Copied",leave:"Leave",wait:"Please wait…",other:"فارسی",you:"You",
+    errCode:"This meeting code is not valid.",errFull:"This meeting is full.",errAuth:"Wrong password.",errGeneric:"Something went wrong. Please try again.",
+    connecting:"Connecting…",alone:"Waiting for others to join…",noMedia:"Camera/mic unavailable; you can watch only.",
+    lost:"Connection lost."}
+};
+let lang = localStorage.getItem("km_lang") || "fa";
+const t = k => T[lang][k];
+const $ = id => document.getElementById(id);
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  $("langBtn").textContent = t("other");
+  document.title = lang === "fa" ? "کالیمون | جلسه آنلاین" : "Kalimon Meet";
+  if(inRoom){ $("shareBtn").textContent = sharing ? t("stopShare") : t("share"); relabelTiles(); }
+}
+$("langBtn").onclick = () => { lang = lang === "fa" ? "en" : "fa"; localStorage.setItem("km_lang", lang); applyLang(); };
+
+/* ================= Home UI ================= */
+function showTab(join){
+  $("joinForm").classList.toggle("hidden", !join);
+  $("createForm").classList.toggle("hidden", join);
+  $("tabJoin").setAttribute("aria-selected", join);
+  $("tabCreate").setAttribute("aria-selected", !join);
+}
+$("tabJoin").onclick = () => showTab(true);
+$("tabCreate").onclick = () => showTab(false);
+
+async function run(btn, msgEl, fn){
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = t("wait"); msgEl.textContent = "";
+  try { await fn(); }
+  catch(e){ msgEl.textContent = ({invalid:t("errCode"),full:t("errFull"),unauthorized:t("errAuth")})[e.message] || t("errGeneric"); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+$("joinForm").onsubmit = e => { e.preventDefault();
+  run(e.submitter, $("jMsg"), () => enterRoom($("jCode").value.trim(), $("jName").value.trim())); };
+$("createForm").onsubmit = e => { e.preventDefault();
+  run(e.submitter, $("cMsg"), async () => {
+    const r = await fetch("/api/create", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password:$("cPass").value})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error(j.error || "server");
+    await enterRoom(j.code, $("cName").value.trim());
+  }); };
+const prefill = new URLSearchParams(location.search).get("m");
+if(prefill) $("jCode").value = prefill;
+
+/* ================= Room / WebRTC (mesh, perfect negotiation) ================= */
+let inRoom=false, ws, myId, myName, roomCode, iceServers=[], peers=new Map();
+let camTrack=null, micTrack=null, screenTrack=null, sharing=false;
+
+function tile(id, name, stream, isMe){
+  let el = document.getElementById("t-"+id);
+  if(!el){
+    el = document.createElement("div"); el.className = "tile" + (isMe ? " me" : ""); el.id = "t-"+id;
+    el.innerHTML = '<video autoplay playsinline></video><span class="nm"></span>';
+    if(isMe) el.querySelector("video").muted = true;
+    $("grid").appendChild(el);
+  }
+  el.dataset.name = name || ""; el.dataset.me = isMe ? "1" : "";
+  el.querySelector(".nm").textContent = isMe ? `${name} (${t("you")})` : name;
+  if(stream) el.querySelector("video").srcObject = stream;
+  return el;
+}
+function relabelTiles(){ document.querySelectorAll(".tile").forEach(el => {
+  el.querySelector(".nm").textContent = el.dataset.me ? `${el.dataset.name} (${t("you")})` : el.dataset.name; }); }
+function updateStatus(){ $("status").textContent = peers.size ? "" : t("alone"); }
+
+function createPeer(id, name){
+  if(peers.has(id)) return peers.get(id);
+  const pc = new RTCPeerConnection({ iceServers });
+  const polite = myId < id;
+  const p = { pc, name, polite, makingOffer:false, ignoreOffer:false, stream:new MediaStream() };
+  peers.set(id, p);
+
+  // Fixed transceivers: 1 audio + 1 video, tracks swapped with replaceTrack (no renegotiation for mute/share)
+  p.audio = pc.addTransceiver("audio", {direction:"sendrecv"});
+  p.video = pc.addTransceiver("video", {direction:"sendrecv"});
+  if(micTrack) p.audio.sender.replaceTrack(micTrack);
+  const vt = sharing ? screenTrack : camTrack;
+  if(vt) p.video.sender.replaceTrack(vt);
+
+  pc.ontrack = e => p.stream.addTrack(e.track);
+  pc.onicecandidate = e => { if(e.candidate) sig(id, {candidate:e.candidate}); };
+  pc.onnegotiationneeded = async () => {
+    try{ p.makingOffer = true; await pc.setLocalDescription(); sig(id, {description:pc.localDescription}); }
+    catch(err){ console.warn(err); } finally { p.makingOffer = false; }
+  };
+  pc.oniceconnectionstatechange = () => { if(pc.iceConnectionState === "failed") pc.restartIce(); };
+  tile(id, name, p.stream, false);
+  updateStatus();
+  return p;
+}
+async function onSignal(from, data){
+  const p = peers.get(from); if(!p) return;
+  const pc = p.pc;
+  try{
+    if(data.description){
+      const d = data.description;
+      const collision = d.type === "offer" && (p.makingOffer || pc.signalingState !== "stable");
+      p.ignoreOffer = !p.polite && collision;
+      if(p.ignoreOffer) return;
+      await pc.setRemoteDescription(d);
+      if(d.type === "offer"){ await pc.setLocalDescription(); sig(from, {description:pc.localDescription}); }
+    } else if(data.candidate){
+      try{ await pc.addIceCandidate(data.candidate); } catch(e){ if(!p.ignoreOffer) throw e; }
+    }
+  }catch(err){ console.warn("signal error", err); }
+}
+function sig(to, data){ ws.send(JSON.stringify({type:"signal", to, data})); }
+function removePeer(id){
+  const p = peers.get(id); if(!p) return;
+  p.pc.close(); peers.delete(id);
+  document.getElementById("t-"+id)?.remove(); updateStatus();
+}
+
+async function getMedia(){
+  const tries = [
+    {audio:true, video:{width:{ideal:640}, height:{ideal:360}, frameRate:{ideal:24, max:30}}},
+    {audio:true}
+  ];
+  for(const c of tries){
+    try{
+      const s = await navigator.mediaDevices.getUserMedia(c);
+      micTrack = s.getAudioTracks()[0] || null; camTrack = s.getVideoTracks()[0] || null;
+      return;
+    }catch{}
+  }
+  $("status").textContent = t("noMedia");
+}
+
+async function enterRoom(code, name){
+  if(!/^[0-9a-f]{12}-[0-9a-f]{16}$/.test(code)) throw new Error("invalid");
+  myName = name; roomCode = code;
+  iceServers = (await (await fetch("/api/ice")).json()).iceServers;
+  await getMedia();
+
+  // Open socket and wait for welcome (or failure)
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws?code=${code}`);
+  const first = await new Promise((resolve, reject) => {
+    ws.onopen = () => ws.send(JSON.stringify({type:"hello", name}));
+    ws.onmessage = e => resolve(JSON.parse(e.data));
+    ws.onerror = () => reject(new Error("invalid"));
+    ws.onclose = () => reject(new Error("invalid"));
+  }).catch(err => { stopMedia(); throw err; });
+  if(first.type === "full"){ stopMedia(); throw new Error("full"); }
+
+  myId = first.id; inRoom = true;
+  $("home").classList.add("hidden"); $("room").classList.remove("hidden");
+  history.replaceState(null, "", "/?m=" + code);
+  tile("me", myName, new MediaStream([camTrack, micTrack].filter(t => t && t.kind === "video")), true);
+  $("micBtn").classList.toggle("off", !micTrack); $("camBtn").classList.toggle("off", !camTrack);
+  first.peers.forEach(p => createPeer(p.id, p.name));
+  updateStatus();
+
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if(m.type === "peer-joined") createPeer(m.id, m.name);
+    else if(m.type === "peer-left") removePeer(m.id);
+    else if(m.type === "signal") onSignal(m.from, m.data);
+  };
+  ws.onclose = () => { if(inRoom){ $("status").textContent = t("lost"); } };
+}
+
+function stopMedia(){ [camTrack, micTrack, screenTrack].forEach(tr => tr && tr.stop()); camTrack = micTrack = screenTrack = null; }
+function leave(){
+  inRoom = false; try{ ws.close(); }catch{}
+  peers.forEach((_, id) => removePeer(id)); stopMedia();
+  location.href = "/";
+}
+
+/* ================= Controls ================= */
+$("micBtn").onclick = () => { if(!micTrack) return; micTrack.enabled = !micTrack.enabled; $("micBtn").classList.toggle("off", !micTrack.enabled); };
+$("camBtn").onclick = () => { if(!camTrack) return; camTrack.enabled = !camTrack.enabled; $("camBtn").classList.toggle("off", !camTrack.enabled); };
+function setOutgoingVideo(track){
+  peers.forEach(p => p.video.sender.replaceTrack(track));
+  const me = document.getElementById("t-me");
+  me.querySelector("video").srcObject = new MediaStream(track ? [track] : []);
+  me.classList.toggle("sharing", track === screenTrack);
+}
+async function startShare(){
+  if(!navigator.mediaDevices.getDisplayMedia) return;
+  try{
+    const s = await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:15, max:30}}, audio:false});
+    screenTrack = s.getVideoTracks()[0]; sharing = true;
+    screenTrack.onended = stopShare;
+    setOutgoingVideo(screenTrack);
+    $("shareBtn").setAttribute("aria-pressed", "true"); $("shareBtn").textContent = t("stopShare");
+  }catch{}
+}
+function stopShare(){
+  if(!sharing) return;
+  sharing = false; screenTrack && screenTrack.stop(); 
+  setOutgoingVideo(camTrack); screenTrack = null;
+  $("shareBtn").setAttribute("aria-pressed", "false"); $("shareBtn").textContent = t("share");
+}
+$("shareBtn").onclick = () => sharing ? stopShare() : startShare();
+$("copyBtn").onclick = async () => {
+  await navigator.clipboard.writeText(`${location.origin}/?m=${roomCode}`);
+  $("copyBtn").textContent = t("copied"); setTimeout(() => $("copyBtn").textContent = t("copy"), 1500);
+};
+$("leaveBtn").onclick = leave;
+window.addEventListener("beforeunload", () => { try{ ws.close(); }catch{} });
+
+applyLang();
+</script>
+</body>
+</html>
